@@ -48,7 +48,7 @@ services:  # 아래의 nginx, app, db 는 서비스 이름입니다. 서비스�
     # TODO 2-3: 볼륨 shop-db 를 PostgreSQL 이 데이터를 저장하는 폴더 /var/lib/postgresql/data 에 연결합니다
     # 형식: volumes: 를 적고, 다음 줄에 2칸 더 들여써서 - 볼륨이름:컨테이너의 폴더 를 적습니다
     volumes:
-      - shop-db: /var/lib/postgresql/data
+      - shop-db:/var/lib/postgresql/data
 
     healthcheck:  # 2초마다 pg_isready 를 실행해 DB 가 요청을 받을 수 있는지 확인합니다
       test: pg_isready -U shop
